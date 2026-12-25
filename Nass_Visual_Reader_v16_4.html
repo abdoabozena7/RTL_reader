@@ -1649,17 +1649,18 @@ New data-only renderers (in addition to all existing formats):
         enhanceArticle(reader);
         const notice=$('v12ImportNotice'); const visuals=reader.querySelectorAll('.nass-viz,.v10-lesson,.v10-roadmap-wrap,.v9-disclosure,.v11-imported-svg,.v12-rich-grid,.v12-rich-card').length;
         notice.hidden=result.needsFinal||(!recovered&&visuals>0);notice.replaceChildren();
-        if(!notice.hidden){notice.append(document.createTextNode(recovered?`استعدنا ${recovered} شكل معروف من النص. دي إعادة بناء محلية، مش التفاعل الأصلي. لو باقي الرسومات اتحذفت أثناء النسخ، استخدم ملف NASS Markdown.`:'الحافظة لم تحتوِ على بيانات رسومات قابلة للعرض. لو الرد فيه رسومات ChatGPT، اطلب نسخة NASS Markdown أو افتح الملف المتوافق. النص الأصلي محفوظ.'));const b=document.createElement('button');b.type='button';b.textContent='فتح Markdown';b.addEventListener('click',()=>$('v12File').click());notice.append(b);}
+        if(!notice.hidden){notice.append(document.createTextNode(recovered?`استعدنا ${recovered} شكل معروف من النص. دي إعادة بناء محلية، مش التفاعل الأصلي. لو باقي الرسومات اتحذفت أثناء النسخ، استخدم ملف NASS Markdown.`:'الحافظة لم تحتوِ على بيانات رسومات قابلة للعرض. لو الرد فيه رسومات ChatGPT، اطلب نسخة NASS Markdown أو افتح الملف المتوافق.'));const b=document.createElement('button');b.type='button';b.textContent='فتح Markdown';b.addEventListener('click',()=>$('v12File').click());notice.append(b);}
         const words = result.text.trim().split(/\s+/).filter(Boolean).length;
         const minutes = Math.max(1, Math.ceil(words / 190));
         $('readerStat').textContent = words.toLocaleString('ar-EG') + ' كلمة · ' + minutes.toLocaleString('ar-EG') + ' دقائق قراءة تقريبًا';
-        const extra = readingMode === 'focus' && result.hidden ? ' · تم إخفاء ' + result.hidden.toLocaleString('ar-EG') + ' سطر من سجل التنفيذ' : '';
-        $('metaTop').textContent = (readingMode === 'original' ? 'النص كامل كما نُسخ من Copilot' : (useRich ? 'تم الحفاظ على التنسيق الأصلي' : 'تم ترتيب الكلام للقراءة')) + extra;
-        $('cleanCount').hidden = !result.hidden || readingMode !== 'focus';
-        if (result.hidden) $('cleanCount').textContent = 'أخفينا ' + result.hidden.toLocaleString('ar-EG') + ' سطرًا من ضوضاء الـ Agent — تقدر ترجع للأصل';
-        if(readingMode==='focus'&&result.needsFinal){$('cleanCount').hidden=true;}else if(readingMode==='focus'&&result.incomplete){$('cleanCount').hidden=false;$('cleanCount').textContent='بداية الإجابة موجودة لكن علامة النهاية مش موجودة؛ ممكن يكون النص ناقص. الأصل محفوظ.';}else if(readingMode==='focus'&&result.recoveredDraft){$('cleanCount').hidden=false;$('cleanCount').textContent='استعدنا الشرح من المسودة بعد خطوات التنفيذ؛ الأصل محفوظ.';}
-        reader.classList.toggle('showing-original', readingMode === 'original');
+        const extra = result.hidden ? ' · تم إخفاء ' + result.hidden.toLocaleString('ar-EG') + ' سطر من سجل التنفيذ' : '';
+        $('metaTop').textContent = (useRich ? 'تم الحفاظ على التنسيق' : 'تم ترتيب الكلام للقراءة') + extra;
+        $('cleanCount').hidden = !result.hidden;
+        if (result.hidden) $('cleanCount').textContent = 'أخفينا ' + result.hidden.toLocaleString('ar-EG') + ' سطرًا من ضوضاء الـ Agent.';
+        if(result.needsFinal){$('cleanCount').hidden=true;}else if(result.incomplete){$('cleanCount').hidden=false;$('cleanCount').textContent='بداية الإجابة موجودة لكن علامة النهاية مش موجودة؛ ممكن يكون النص ناقص.';}else if(result.recoveredDraft){$('cleanCount').hidden=false;$('cleanCount').textContent='استعدنا الشرح من المسودة بعد خطوات التنفيذ.';}
+        reader.classList.remove('showing-original');
         $('readerWrap').hidden = false;
+        $('dockCopyBtn').hidden = false;
         if (scrollToArticle) requestAnimationFrame(() => { $('readerWrap').scrollIntoView({behavior:'smooth',block:'start'}); updateProgress(); });
         updateToc();
       }
@@ -1670,7 +1671,7 @@ New data-only renderers (in addition to all existing formats):
         const sidebar = $('sidebarTocLinks');
         const mobile = $('mobileTocLinks');
         legacy.replaceChildren(); sidebar.replaceChildren(); mobile.replaceChildren();
-        const headings = readingMode === 'original' ? [] : Array.from(reader.querySelectorAll('h1,h2,h3')).filter(h => h.textContent.trim()&&!h.closest('.nass-viz,.v12-rich-card,.v12-rich-grid'));
+        const headings = Array.from(reader.querySelectorAll('h1,h2,h3')).filter(h => h.textContent.trim()&&!h.closest('.nass-viz,.v12-rich-card,.v12-rich-grid'));
         const enough = headings.length >= 2;
         toc.hidden = true;
         $('mobileToc').hidden = !enough;
@@ -2582,7 +2583,7 @@ New data-only renderers (in addition to all existing formats):
         const value=cleaned.text;
         const copied=await copyText(value);
         $('moreMenu').open=false;
-        toast(copied?'تم نسخ نص المقال':'النسخ اتمنع؛ استخدم النص الأصلي وانسخه يدويًا');
+        toast(copied?'تم نسخ النص المنظف':'المتصفح منع النسخ؛ جرّب السماح بالنسخ');
       });
       $('exportBtn').addEventListener('click',()=>{
         if (!currentInput) return;
