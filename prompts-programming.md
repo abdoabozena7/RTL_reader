@@ -15,7 +15,7 @@ Description: Follow one runtime execution across functions and modules.
 - trigger_or_input — Optional trigger, input, or scenario to trace.
 ### Prompt
 ~~~prompt
-Trace one execution from the selected trigger to the final observable result. Show the chronological call path, function boundaries, values passed, state changes, branches taken, and returned or rendered output. At each stage explain why control moves there and where each value originated. Include only relevant code references. Distinguish the actual path from possible paths. Do not infer runtime behavior from filenames alone.
+Trace one execution from the selected trigger to the final observable result. Show the chronological call path, function boundaries, values passed, state changes, branches taken, and returned or rendered output. At each stage explain why control moves there and where each value originated. Include only relevant code references. Distinguish the actual path from possible paths. Do not infer runtime behavior from filenames alone. Explain in natural Egyptian Arabic with English technical terms, and keep the trace short enough to follow without skipping meaningful state changes.
 Trigger or input: {{trigger_or_input}}
 ~~~
 
@@ -26,7 +26,7 @@ Description: Explain a bug's cause and reproduction path before proposing a fix.
 - bug_or_error — Optional symptom or error if not already known.
 ### Prompt
 ~~~prompt
-Investigate the reported bug before proposing a fix. Establish the exact reproduction conditions, expected behavior, actual behavior, and the path that produces the mismatch. Trace relevant values and state transitions. Identify the earliest point where actual behavior diverges from expected behavior. Separate confirmed root cause from hypotheses and list the evidence needed to confirm each hypothesis. Do not modify code. Keep the explanation focused and do not jump to a fix.
+Investigate the reported bug before proposing a fix. Establish the exact reproduction conditions, expected behavior, actual behavior, and the path that produces the mismatch. Trace relevant values and state transitions. Identify the earliest point where actual behavior diverges from expected behavior. Separate confirmed root cause from hypotheses and list the evidence needed to confirm each hypothesis. Do not modify code. Keep the explanation focused and do not jump to a fix. Explain in natural Egyptian Arabic with English technical terms, separating confirmed cause from hypotheses.
 Bug or error: {{bug_or_error}}
 ~~~
 
@@ -43,7 +43,7 @@ Explain the algorithm by starting with the problem it solves. State its inputs, 
 Description: Derive a formula from the meaning of its variables and the problem it models.
 ### Prompt
 ~~~prompt
-Explain the formula from the problem it models. Define every symbol and unit, derive the relation step by step when possible, and explain why the operations make sense. Then substitute one concrete example and identify the source of every number. Distinguish constants, measured values, assumptions, and calculated values. Check dimensions and explain when the formula is valid. Do not jump directly to substitution or treat a memorized formula as an explanation.
+Explain the formula from the problem it models. Define every symbol and unit, derive the relation step by step when possible, and explain why the operations make sense. Then substitute one concrete example and identify the source of every number. Distinguish constants, measured values, assumptions, and calculated values. Check dimensions and explain when the formula is valid. Do not jump directly to substitution or treat a memorized formula as an explanation. Explain where every number comes from, in natural Egyptian Arabic with English technical terms.
 ~~~
 
 ## Design Trade-offs
@@ -51,5 +51,5 @@ Explain the formula from the problem it models. Define every symbol and unit, de
 Description: Explain why one implementation choice may be preferable under specific constraints.
 ### Prompt
 ~~~prompt
-Analyze the design choice in context. State the constraint or problem, the options that are genuinely available, and the criteria that matter. Compare their mechanisms, complexity, reliability, performance, maintainability, and failure modes only where relevant. Explain what each option gives up and under which conditions the decision changes. Do not declare a universal winner or invent constraints. Keep it concise and evidence-based.
+Analyze the design choice in context. State the constraint or problem, the options that are genuinely available, and the criteria that matter. Compare their mechanisms, complexity, reliability, performance, maintainability, and failure modes only where relevant. Explain what each option gives up and under which conditions the decision changes. Do not declare a universal winner or invent constraints. Keep it concise and evidence-based. Explain in natural Egyptian Arabic with English technical terms, and avoid a universal recommendation without context.
 ~~~
