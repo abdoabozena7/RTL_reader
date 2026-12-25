@@ -593,7 +593,7 @@ body[data-theme=dark]{--bg:#1d2221;--paper:#252b29;--surface:#2c3431;--bg-soft:#
 @media(prefers-reduced-motion:reduce){.dock-menu-pop,.dock-icon{transition:none}}
 
 /* Prompt Library: independent Markdown catalog with a small editor panel. */
-.prompt-library-panel{position:fixed;z-index:143;right:16px;bottom:18px;width:min(760px,calc(100vw - 32px));height:min(78vh,740px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:18px;box-shadow:0 22px 75px #00000030;overflow:hidden}
+.prompt-library-panel{position:fixed;z-index:143;right:78px;bottom:18px;width:min(760px,calc(100vw - 96px));height:min(78vh,740px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:18px;box-shadow:0 22px 75px #00000030;overflow:hidden}
 .prompt-library-panel[hidden]{display:none!important}
 .prompt-library-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border)}
 .prompt-library-head strong{display:block;font-size:16px}.prompt-library-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
@@ -617,7 +617,7 @@ body[data-theme=dark]{--bg:#1d2221;--paper:#252b29;--surface:#2c3431;--bg-soft:#
 #promptPreview{width:100%;min-height:230px;height:calc(100% - 190px);resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px;font:12px/1.75 var(--mono);direction:auto;white-space:pre-wrap}
 .prompt-actions{display:flex;gap:8px;margin-top:9px}.prompt-actions button{flex:1;min-height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:800}.prompt-actions button:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .prompt-library-status{margin:0;padding:7px 14px;color:var(--muted);font-size:10px;min-height:24px}
-@media(max-width:650px){.prompt-library-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(82vh,760px);border-radius:15px}.prompt-library-content{display:block;overflow:auto}.prompt-list{max-height:100%;}.prompt-detail{display:none;border:0;border-top:1px solid var(--border);overflow:visible}.prompt-detail.mobile-active{display:block}.prompt-library-content.show-detail .prompt-list{display:none}.prompt-back{display:inline-block}#promptPreview{height:280px;min-height:220px}.prompt-preview-head{align-items:flex-start;flex-direction:column;gap:3px}}
+@media(max-width:650px){.prompt-library-panel{right:64px;bottom:8px;width:calc(100vw - 76px);height:min(82vh,760px);border-radius:15px}.prompt-library-content{display:block;overflow:auto}.prompt-list{max-height:100%;}.prompt-detail{display:none;border:0;border-top:1px solid var(--border);overflow:visible}.prompt-detail.mobile-active{display:block}.prompt-library-content.show-detail .prompt-list{display:none}.prompt-back{display:inline-block}#promptPreview{height:280px;min-height:220px}.prompt-preview-head{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 <style>
 /* v13 — Apple-inspired system surfaces, local Arabic typography and visual-first diagrams. */
