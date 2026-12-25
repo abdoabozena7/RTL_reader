@@ -2517,7 +2517,7 @@ New data-only renderers (in addition to all existing formats):
       for(const [proxy,target] of [['n14Quick','quickOpenBtn'],['n14History','historyOpenBtn'],['n14Theme','themeBtn']])$(proxy).addEventListener('click',()=>$(target).click());
 
       // Prompt Library loads five standalone Markdown files from the same folder as this HTML.
-      const promptFiles=[['Study','prompts-study.md'],['Concepts','prompts-concepts.md'],['Projects','prompts-projects.md'],['Problem Analysis','prompts-problem-analysis.md'],['Programming & Technical Understanding','prompts-programming.md']];
+      const promptFiles=[['Study','prompts/study.md'],['Concepts','prompts/concepts.md'],['Projects','prompts/projects.md'],['Problem Analysis','prompts/problem-analysis.md'],['Programming & Technical Understanding','prompts/programming.md']];
       let promptCatalog=[],promptCategory='All',selectedPrompt=null;
       const promptFavKey='nass.promptLibrary.favorites.v1';
       let promptFavorites=[];try{const saved=JSON.parse(localStorage.getItem(promptFavKey)||'[]');if(Array.isArray(saved))promptFavorites=saved;}catch{}
