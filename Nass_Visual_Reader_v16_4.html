@@ -617,7 +617,7 @@ body[data-theme=dark]{--bg:#1d2221;--paper:#252b29;--surface:#2c3431;--bg-soft:#
 #promptPreview{width:100%;min-height:230px;height:calc(100% - 190px);resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px;font:12px/1.75 var(--mono);direction:auto;white-space:pre-wrap}
 .prompt-actions{display:flex;gap:8px;margin-top:9px}.prompt-actions button{flex:1;min-height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:800}.prompt-actions button:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .prompt-library-status{margin:0;padding:7px 14px;color:var(--muted);font-size:10px;min-height:24px}
-@media(max-width:650px){.prompt-library-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(82vh,760px);border-radius:15px}.prompt-library-content{display:block;overflow:auto}.prompt-list{max-height:100%;}.prompt-detail{display:none;border:0;border-top:1px solid var(--border);overflow:visible}.prompt-detail.mobile-active{display:block}.prompt-detail.mobile-active~.prompt-list{display:none}.prompt-back{display:inline-block}#promptPreview{height:280px;min-height:220px}.prompt-preview-head{align-items:flex-start;flex-direction:column;gap:3px}}
+@media(max-width:650px){.prompt-library-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(82vh,760px);border-radius:15px}.prompt-library-content{display:block;overflow:auto}.prompt-list{max-height:100%;}.prompt-detail{display:none;border:0;border-top:1px solid var(--border);overflow:visible}.prompt-detail.mobile-active{display:block}.prompt-library-content.show-detail .prompt-list{display:none}.prompt-back{display:inline-block}#promptPreview{height:280px;min-height:220px}.prompt-preview-head{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 <style>
 /* v13 — Apple-inspired system surfaces, local Arabic typography and visual-first diagrams. */
@@ -2577,7 +2577,7 @@ New data-only renderers (in addition to all existing formats):
         return value.trim();
       }
       function selectPrompt(p){
-        selectedPrompt=p;$('promptDetail').hidden=false;$('promptDetail').classList.toggle('mobile-active',window.matchMedia('(max-width:650px)').matches);
+        selectedPrompt=p;$('promptDetail').hidden=false;const mobilePromptView=window.matchMedia('(max-width:650px)').matches;$('promptDetail').classList.toggle('mobile-active',mobilePromptView);$('promptLibraryPanel').querySelector('.prompt-library-content').classList.toggle('show-detail',mobilePromptView);
         $('promptTitle').textContent=p.title;$('promptDescription').textContent=p.description;
         const inputs=$('promptInputs');inputs.replaceChildren();
         for(const input of p.inputs){
@@ -2599,7 +2599,7 @@ New data-only renderers (in addition to all existing formats):
       }
       $('openPromptLibrary').addEventListener('click',openPromptLibrary);
       $('promptLibraryClose').addEventListener('click',()=>$('promptLibraryPanel').hidden=true);
-      $('promptBack').addEventListener('click',()=>$('promptDetail').classList.remove('mobile-active'));
+      $('promptBack').addEventListener('click',()=>{$('promptDetail').classList.remove('mobile-active');$('promptLibraryPanel').querySelector('.prompt-library-content').classList.remove('show-detail');});
       $('promptSearch').addEventListener('input',renderPromptList);
       $('promptGenerate').addEventListener('click',()=>{if(selectedPrompt)$('promptPreview').value=buildPromptText(selectedPrompt);});
       $('promptCopy').addEventListener('click',async()=>{const ok=await copyText($('promptPreview').value);toast(ok?'تم نسخ الـPrompt':'المتصفح منع النسخ؛ جرّب السماح بالنسخ.');});
