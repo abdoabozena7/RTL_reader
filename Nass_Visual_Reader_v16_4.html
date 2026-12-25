@@ -591,6 +591,33 @@ body[data-theme=dark]{--bg:#1d2221;--paper:#252b29;--surface:#2c3431;--bg-soft:#
 .dock-top,.dock-copy{border-radius:50%;width:44px;height:44px;min-width:44px}
 @media(max-width:700px){.reader-dock{right:12px;left:auto;bottom:max(13px,env(safe-area-inset-bottom));gap:8px}.dock-icon{width:45px;height:45px;min-width:45px;border-radius:15px}.dock-top,.dock-copy{width:42px;height:42px;min-width:42px}.dock-menu-pop{width:min(278px,calc(100vw - 28px));max-height:68vh}}
 @media(prefers-reduced-motion:reduce){.dock-menu-pop,.dock-icon{transition:none}}
+
+/* Prompt Library: independent Markdown catalog with a small editor panel. */
+.prompt-library-panel{position:fixed;z-index:143;right:16px;bottom:18px;width:min(760px,calc(100vw - 32px));height:min(78vh,740px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:18px;box-shadow:0 22px 75px #00000030;overflow:hidden}
+.prompt-library-panel[hidden]{display:none!important}
+.prompt-library-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border)}
+.prompt-library-head strong{display:block;font-size:16px}.prompt-library-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.prompt-library-head button{width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:22px}
+.prompt-library-search{padding:12px 15px 4px}.prompt-library-search input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.prompt-categories{display:flex;gap:7px;padding:10px 15px;overflow:auto;flex:none}
+.prompt-category{white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:7px 12px;background:transparent;color:var(--ink-2);font-size:11px}
+.prompt-category[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:800}
+.prompt-library-content{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);min-height:0;flex:1;border-top:1px solid var(--border)}
+.prompt-list{overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.prompt-list-item{display:block;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--ink);text-align:right}
+.prompt-list-item:hover,.prompt-list-item[aria-current=true]{background:var(--surface);border-color:var(--border)}
+.prompt-list-item strong{display:block;font-size:12px}.prompt-list-item small{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin-top:4px}
+.prompt-detail{min-width:0;overflow:auto;padding:14px;border-inline-start:1px solid var(--border)}
+.prompt-back{display:none;border:0;background:transparent;color:var(--accent);font-size:12px;padding:4px 0 10px}
+.prompt-detail-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.prompt-detail-title h3{font-size:16px;margin:0 0 5px}.prompt-detail-title p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.prompt-detail-title button{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--accent);width:37px;height:37px;font-size:20px}
+.prompt-inputs{display:grid;gap:8px;margin:12px 0}.prompt-inputs label{display:grid;gap:5px;font-size:11px;color:var(--ink-2)}.prompt-inputs textarea{width:100%;min-height:55px;resize:vertical;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px;font:inherit;font-size:12px}
+.prompt-preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 7px}.prompt-preview-head strong{font-size:12px}.prompt-preview-head span{font-size:10px;color:var(--muted)}
+#promptPreview{width:100%;min-height:230px;height:calc(100% - 190px);resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px;font:12px/1.75 var(--mono);direction:auto;white-space:pre-wrap}
+.prompt-actions{display:flex;gap:8px;margin-top:9px}.prompt-actions button{flex:1;min-height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:800}.prompt-actions button:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prompt-library-status{margin:0;padding:7px 14px;color:var(--muted);font-size:10px;min-height:24px}
+@media(max-width:650px){.prompt-library-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(82vh,760px);border-radius:15px}.prompt-library-content{display:block;overflow:auto}.prompt-list{max-height:100%;}.prompt-detail{display:none;border:0;border-top:1px solid var(--border);overflow:visible}.prompt-detail.mobile-active{display:block}.prompt-detail.mobile-active~.prompt-list{display:none}.prompt-back{display:inline-block}#promptPreview{height:280px;min-height:220px}.prompt-preview-head{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 <style>
 /* v13 — Apple-inspired system surfaces, local Arabic typography and visual-first diagrams. */
@@ -810,6 +837,23 @@ body.has-content.compact-reading #reader>p.editorial-question{margin-top:1.25em;
 </aside>
 <aside class="floating-panel" id="historyPanel" role="dialog" aria-label="سجل المقالات المؤقت" aria-modal="false" hidden><div class="floating-head"><h2>السجل</h2><button class="float-close" id="historyCloseBtn" type="button" aria-label="إغلاق السجل"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><input class="history-search" id="historySearch" type="search" aria-label="البحث في عناوين السجل" placeholder="دور على عنوان..."/><div class="history-list" id="historyList"></div><p class="history-empty" id="historyEmpty">السجل فاضي</p><div class="history-footer"><button class="history-clear" id="historyClearBtn" type="button">مسح السجل</button></div></aside>
 
+<aside class="prompt-library-panel" id="promptLibraryPanel" aria-label="Prompt Library" hidden>
+  <div class="prompt-library-head"><div><strong>Prompt Library</strong><small>Prompts مستقلة لأي Coding Agent</small></div><button id="promptLibraryClose" type="button" aria-label="إغلاق المكتبة">×</button></div>
+  <div class="prompt-library-search"><input id="promptSearch" type="search" placeholder="ابحث عن Prompt..." aria-label="البحث في المكتبة"></div>
+  <nav class="prompt-categories" id="promptCategories" aria-label="تصنيفات Prompts"></nav>
+  <div class="prompt-library-content">
+    <div class="prompt-list" id="promptList"><p class="prompt-library-status">Loading prompt library…</p></div>
+    <section class="prompt-detail" id="promptDetail" hidden>
+      <button class="prompt-back" id="promptBack" type="button">← كل الـ Prompts</button>
+      <div class="prompt-detail-title"><div><h3 id="promptTitle"></h3><p id="promptDescription"></p></div><button id="promptFavorite" type="button" aria-label="إضافة للمفضلة" title="إضافة للمفضلة">☆</button></div>
+      <div id="promptInputs" class="prompt-inputs"></div>
+      <div class="prompt-preview-head"><strong>Editable Preview</strong><span>تعديلاتك تفضل موجودة لحد ما تعمل Generate تاني</span></div>
+      <textarea id="promptPreview" spellcheck="false" aria-label="معاينة قابلة للتعديل"></textarea>
+      <div class="prompt-actions"><button id="promptGenerate" type="button">Generate</button><button id="promptCopy" type="button">Copy Prompt</button></div>
+    </section>
+  </div>
+  <p class="prompt-library-status" id="promptLibraryStatus" role="status" aria-live="polite"></p>
+</aside>
 <div class="reader-dock" id="readerDock" aria-label="أدوات القراءة السريعة">
   <button class="dock-icon dock-top" id="floatingTopBtn" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع لأعلى الصفحة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
   <button class="dock-icon dock-copy" id="dockCopyBtn" type="button" aria-label="نسخ النص المنظف" title="نسخ النص المنظف" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
@@ -817,6 +861,7 @@ body.has-content.compact-reading #reader>p.editorial-question{margin-top:1.25em;
   <details class="dock-menu" id="dockMenu">
     <summary class="dock-icon dock-menu-trigger" aria-label="خيارات القراءة" title="خيارات القراءة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
     <div class="dock-menu-pop" id="dockMenuPop">
+      <button class="dock-menu-item" type="button" id="openPromptLibrary"><span>Prompt Library</span><span>✧</span></button>
       <button class="dock-menu-item" type="button" data-dock-proxy="quickOpenBtn"><span>سؤال جانبي</span><span>↗</span></button>
       <button class="dock-menu-item" type="button" data-dock-proxy="historyOpenBtn"><span>سجل القراءة</span><span>◷</span></button>
       <button class="dock-menu-item" type="button" data-dock-proxy="themeBtn"><span>تبديل المظهر</span><span>◐</span></button>
@@ -2471,6 +2516,104 @@ New data-only renderers (in addition to all existing formats):
       n14Input.addEventListener('paste',e=>{const d=e.clipboardData;if(!d)return;const text=d.getData('text/plain'),html=d.getData('text/html');if(!text&&!html)return;e.preventDefault();e.stopPropagation();n14Input.value='';n14UpdateComposer();ingest(text,html);});
       for(const [proxy,target] of [['n14Quick','quickOpenBtn'],['n14History','historyOpenBtn'],['n14Theme','themeBtn']])$(proxy).addEventListener('click',()=>$(target).click());
 
+      // Prompt Library loads five standalone Markdown files from the same folder as this HTML.
+      const promptFiles=[['Study','prompts-study.md'],['Concepts','prompts-concepts.md'],['Projects','prompts-projects.md'],['Problem Analysis','prompts-problem-analysis.md'],['Programming & Technical Understanding','prompts-programming.md']];
+      let promptCatalog=[],promptCategory='All',selectedPrompt=null;
+      const promptFavKey='nass.promptLibrary.favorites.v1';
+      let promptFavorites=[];try{const saved=JSON.parse(localStorage.getItem(promptFavKey)||'[]');if(Array.isArray(saved))promptFavorites=saved;}catch{}
+      function parsePromptMarkdown(category,source){
+        return source.split(/^## /m).slice(1).map(section=>{
+          const lines=section.split('\n'),title=(lines.shift()||'').trim();
+          const body=lines.join('\n'),id=(body.match(/<!-- id:\s*([^\s]+)\s*-->/)||[])[1]||category+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+          const description=(body.match(/^Description:\s*(.*)$/m)||[])[1]||'';
+          const inputBlock=(body.match(/### Inputs\s*\n([\s\S]*?)(?=### Prompt)/)||[])[1]||'';
+          const inputs=Array.from(inputBlock.matchAll(/^-\s*([a-zA-Z0-9_]+)\s*—\s*(.*)$/gm),m=>({name:m[1],description:m[2]}));
+          const prompt=(body.match(/~~~prompt\s*\n([\s\S]*?)\n~~~/)||[])[1]||'';
+          return {id,title,category,description,inputs,prompt};
+        }).filter(p=>p.title&&p.prompt);
+      }
+      async function loadPromptCatalog(){
+        if(promptCatalog.length)return true;
+        try{
+          const loaded=await Promise.all(promptFiles.map(async([category,path])=>{
+            const response=await fetch(path,{cache:'no-cache'});
+            if(!response.ok)throw new Error(path+' ('+response.status+')');
+            return parsePromptMarkdown(category,await response.text());
+          }));
+          promptCatalog=loaded.flat();
+          return promptCatalog.length>0;
+        }catch(error){
+          $('promptLibraryStatus').textContent='تعذّر تحميل ملفات المكتبة. افتح الصفحة من GitHub Pages أو استضف ملفات Markdown بجانبها.';
+          return false;
+        }
+      }
+      function renderPromptCategories(){
+        const nav=$('promptCategories');nav.replaceChildren();
+        for(const category of ['All','Favorites',...promptFiles.map(x=>x[0])]){
+          const b=document.createElement('button');b.type='button';b.className='prompt-category';b.textContent=category==='All'?'All':category==='Favorites'?'★ Favorites':category;
+          b.setAttribute('aria-pressed',String(promptCategory===category));
+          b.addEventListener('click',()=>{promptCategory=category;renderPromptCategories();renderPromptList();});
+          nav.append(b);
+        }
+      }
+      function renderPromptList(){
+        const list=$('promptList'),query=$('promptSearch').value.trim().toLowerCase();list.replaceChildren();
+        const filtered=promptCatalog.filter(p=>(promptCategory==='All'||(promptCategory==='Favorites'?promptFavorites.includes(p.id):p.category===promptCategory))&&(!query||(p.title+' '+p.description+' '+p.category).toLowerCase().includes(query)));
+        if(!filtered.length){list.append(Object.assign(document.createElement('p'),{className:'prompt-library-status',textContent:'مفيش نتائج مطابقة.'}));return;}
+        for(const p of filtered){
+          const b=document.createElement('button');b.type='button';b.className='prompt-list-item';b.setAttribute('aria-current',String(selectedPrompt?.id===p.id));
+          const strong=document.createElement('strong');strong.textContent=p.title+(promptFavorites.includes(p.id)?'  ★':'');
+          const small=document.createElement('small');small.textContent=p.description;
+          b.append(strong,small);b.addEventListener('click',()=>selectPrompt(p));list.append(b);
+        }
+      }
+      function buildPromptText(p){
+        let value=p.prompt;
+        for(const input of p.inputs){
+          const field=$('promptInputs').querySelector('[data-prompt-input="'+input.name+'"]');
+          const replacement=field?.value.trim()||'(استنتج من السياق والملفات المتاحة؛ اسألني فقط لو المعلومة أساسية ومش ممكن تستنتجها)';
+          value=value.split('{{'+input.name+'}}').join(replacement);
+        }
+        return value.trim();
+      }
+      function selectPrompt(p){
+        selectedPrompt=p;$('promptDetail').hidden=false;$('promptDetail').classList.toggle('mobile-active',window.matchMedia('(max-width:650px)').matches);
+        $('promptTitle').textContent=p.title;$('promptDescription').textContent=p.description;
+        const inputs=$('promptInputs');inputs.replaceChildren();
+        for(const input of p.inputs){
+          const label=document.createElement('label');label.textContent=input.name+' — '+input.description;
+          const area=document.createElement('textarea');area.dataset.promptInput=input.name;area.placeholder='اختياري — سيحاول الـAgent استنتاجه من السياق';label.append(area);inputs.append(label);
+        }
+        $('promptPreview').value=buildPromptText(p);
+        $('promptFavorite').textContent=promptFavorites.includes(p.id)?'★':'☆';
+        $('promptFavorite').setAttribute('aria-pressed',String(promptFavorites.includes(p.id)));
+        $('promptDetail').scrollIntoView({block:'nearest',behavior:'smooth'});
+        renderPromptList();
+      }
+      async function openPromptLibrary(){
+        $('dockMenu').open=false;$('promptLibraryPanel').hidden=false;
+        const okay=await loadPromptCatalog();
+        if(!okay)return;
+        renderPromptCategories();renderPromptList();
+        if(!selectedPrompt&&promptCatalog.length)selectPrompt(promptCatalog[0]);
+      }
+      $('openPromptLibrary').addEventListener('click',openPromptLibrary);
+      $('promptLibraryClose').addEventListener('click',()=>$('promptLibraryPanel').hidden=true);
+      $('promptBack').addEventListener('click',()=>$('promptDetail').classList.remove('mobile-active'));
+      $('promptSearch').addEventListener('input',renderPromptList);
+      $('promptGenerate').addEventListener('click',()=>{if(selectedPrompt)$('promptPreview').value=buildPromptText(selectedPrompt);});
+      $('promptCopy').addEventListener('click',async()=>{const ok=await copyText($('promptPreview').value);toast(ok?'تم نسخ الـPrompt':'المتصفح منع النسخ؛ جرّب السماح بالنسخ.');});
+      $('promptFavorite').addEventListener('click',()=>{
+        if(!selectedPrompt)return;
+        const id=selectedPrompt.id;
+        promptFavorites=promptFavorites.includes(id)?promptFavorites.filter(x=>x!==id):[...promptFavorites,id];
+        try{localStorage.setItem(promptFavKey,JSON.stringify(promptFavorites));}catch{}
+        $('promptFavorite').textContent=promptFavorites.includes(id)?'★':'☆';
+        $('promptFavorite').setAttribute('aria-pressed',String(promptFavorites.includes(id)));
+        renderPromptList();renderPromptCategories();
+      });
+      document.addEventListener('keydown',event=>{if(event.key==='Escape')$('promptLibraryPanel').hidden=true;});
+      document.addEventListener('click',event=>{if(!$('promptLibraryPanel').hidden&&!$('promptLibraryPanel').contains(event.target)&&!event.target.closest('#openPromptLibrary'))$('promptLibraryPanel').hidden=true;});
       // Compact dock: reuse existing actions; keep the reading area clear.
       const dockMenu=$('dockMenu');
       $('dockAddBtn').addEventListener('click',()=>{dockMenu.open=false;n14Submit();});
